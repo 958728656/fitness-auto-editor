@@ -2,6 +2,7 @@
 *
 !*/
 !/.gitattributes
+!/.github/workflows/package.yml
 !/.gitignore
 !/00_安装与自检.cmd
 !/00_安装与自检.command
