@@ -1,6 +1,6 @@
 # 浮尘 · 健身自动剪辑工具
 
-**[下载 Windows / Mac 通用 ZIP](https://github.com/958728656/fitness-auto-editor/archive/refs/heads/main.zip)**　·　[查看 118 个动作](动作清单.md)　·　[安装遇到问题](#常见问题)
+**[下载 Windows / Mac 通用 ZIP](https://github.com/958728656/fitness-auto-editor/releases/latest/download/fitness-auto-editor.zip)**　·　[备用下载](https://github.com/958728656/fitness-auto-editor/archive/refs/heads/main.zip)　·　[查看 118 个动作](动作清单.md)　·　[安装遇到问题](#常见问题)
 
 把健身视频或文件夹拖进工作台，先看动作卡，再导出 1080 × 1920 的跟练视频。智能精剪会保留示范和讲解，想保留整节课可选「完整跟练」。成片包含片头总览、动作进度、肌群示意和片尾。内置配乐会在人声出现时自动降低音量。
 
