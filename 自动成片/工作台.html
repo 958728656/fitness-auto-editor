@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>浮尘 · 跟练工作台</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#122929;--mint:#007966;--line:#dae4e1;--sub:#627875;--pale:#edfaf5}
+body{margin:0;color:var(--ink);background:#f4f7f6;font:14px/1.55 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:white;border:1px solid var(--line);padding:10px 17px;font-weight:600;border-radius:10px;transition:.15s}button:hover{border-color:var(--mint);color:var(--mint)}button:disabled{opacity:.55;cursor:wait}button:focus-visible,select:focus,input:focus,summary:focus-visible{outline:3px solid #66d5be;outline-offset:2px}
+[hidden]{display:none!important}h1,h2,h3,p{margin:0}small,.muted{color:var(--sub);font-size:13px;font-weight:400}
+header{background:white;border-bottom:1px solid var(--line)}.row,nav,.brand,.actions{display:flex;align-items:center;gap:12px}
+nav,main{width:min(1120px,93%);margin:auto}nav{height:70px}.brand{font-weight:850;font-size:20px;letter-spacing:1px;gap:9px}.brand svg{width:37px;height:37px}
+.sep{border-left:1px solid var(--line);padding-left:18px;margin-left:6px;font-size:15px;color:#3b5351;font-weight:600}
+.push{margin-left:auto}.plain{background:none;border:none;padding:5px;color:var(--mint);font-size:13px}.local{font-size:13px;color:#44655f;display:flex;gap:9px;align-items:center;margin-right:12px}.dot{width:7px;height:7px;border-radius:50%;background:#0fa77e;box-shadow:0 0 0 4px #e4f7ef}
+main{padding:32px 0 50px}h1{font-size:29px;letter-spacing:-.6px}main>p{margin:4px 0 23px;color:var(--sub)}
+.grid{display:grid;grid-template-columns:minmax(0,1.86fr) minmax(315px,1fr);gap:24px;align-items:start}
+.card{background:white;border:1px solid #dfe7e4;box-shadow:0 4px 12px #19392c04;border-radius:18px;padding:23px 26px;min-width:0}
+h2{font-size:18px;display:flex;align-items:center;gap:10px;margin-bottom:18px}.num{font:700 12px/26px monospace;background:#e2f5ee;color:var(--mint);border-radius:7px;text-align:center;width:29px}
+.source{padding:20px;background:#f5fbf9;border:1px dashed #93c9b9;border-radius:13px;display:flex;align-items:center;gap:18px}
+.source.over{background:#e1f8ef;outline:2px solid var(--mint);outline-offset:-2px}
+.notice{margin-top:12px;border-radius:9px;padding:10px 13px;background:#fff4df;color:#80440d;overflow-wrap:anywhere}
+#dropProgress{display:block;color:var(--mint);margin-top:10px}
+#result.stale{background:#fff6e5;color:#80440d}
+#result.stale #thumbs{display:none}
+.folderArt{width:87px;flex:none}.source h3{font-size:16px;overflow-wrap:anywhere}.source small{display:block;margin:3px 0 12px}
+.primary{background:var(--mint);color:white;border:1px solid var(--mint)}.primary:hover{background:#006554;color:white}
+.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+hr{border:0;border-top:1px solid #e7edeb;margin:23px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:13px}.choices label{position:relative;padding:14px 16px;display:block;border:1px solid var(--line);border-radius:12px;cursor:pointer}.choices label:has(input:checked){background:#f0faf6;border-color:#07947d;box-shadow:inset 0 0 0 .5px #07947d}
+.choices input{float:right;accent-color:var(--mint);width:16px;height:16px}.choices b{font-size:15px;display:flex;gap:7px;align-items:center}.choices small{display:block;margin-top:4px;font-size:12px}
+.fields{margin-top:17px}label{font-weight:600;font-size:13px}input:not([type=radio],[type=range],[type=checkbox]),select{width:100%;border:1px solid #d7e1de;border-radius:9px;padding:10px 12px;background:white;font-weight:400;margin-top:7px;min-width:0}input::placeholder{color:#7c8e8b}
+summary{cursor:pointer;color:#49625e;font-size:13px;font-weight:600}details{margin-top:15px}details p{margin-top:10px}#extra .row{margin-top:10px}#extra .row button{white-space:nowrap}#extra .row span{overflow-wrap:anywhere}
+.actions{margin-top:19px;border-top:1px solid #e7edeb;padding-top:19px}.actions button{flex:1}.actions .primary{flex:1.6;padding:13px;font-size:15px}
+aside{min-width:0}.library{background:#0a1d23;color:white;border-radius:18px;overflow:hidden}.library .row{padding:19px 21px 0}.library h3{font-size:16px}.library select{font-size:17px;width:auto;max-width:85%;margin:0;padding:2px 0;color:white;background:#0a1d23;border:none;font-weight:bold}
+.tag{border:1px solid #345154;border-radius:20px;padding:3px 10px;color:#a5c7c4;font-size:12px}
+.visual{position:relative;margin:7px 0 0;background:radial-gradient(ellipse,#153447,#0a1d23 72%);display:grid;place-items:center}
+#model{width:min(94%,329px);aspect-ratio:380/444;mask-image:radial-gradient(ellipse 58% 57%,black 70%,transparent 100%)}
+.visual button{position:absolute;background:#152e37bc;border:1px solid #476068;color:white;border-radius:50%;width:33px;height:33px;top:48%;padding:0}.visual button:hover{background:#26534f}#prev{left:16px}#next{right:16px}
+.library footer{padding:0 22px 21px}.library footer .row{padding:0;gap:8px}.lime{color:#e1fc57;font-size:13px}.track{width:100%;height:4px;accent-color:#cdf553;cursor:ew-resize;margin:18px 0 0}
+.note{font-size:13px;color:var(--sub);margin:16px 6px;line-height:1.8}.note b{color:#28443d}.note p{margin-top:4px}
+#message{color:#ae3524;overflow-wrap:anywhere;margin-top:12px}#result{margin-top:18px;padding:18px;background:#f4faf8;border-radius:12px;overflow-wrap:anywhere}#result .row{flex-wrap:wrap;margin-top:12px}
+progress{accent-color:var(--mint);width:100%}pre,#list{white-space:pre-wrap;font-family:inherit;font-size:13px;line-height:1.8;overflow:auto;max-height:240px;overflow-wrap:anywhere}#list{padding:10px;color:#41615a}
+dialog{width:min(530px,94%);border:0;border-radius:18px;padding:26px;color:inherit;line-height:1.9}dialog::backdrop{background:#001c2277}dialog p{margin:14px 0}#zoom{width:fit-content;padding:10px}#zoom img{max-width:80vw;max-height:82vh;display:block}#thumbs img{width:100px;border-radius:6px}#thumbs button{padding:4px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+@media(min-width:931px) and (max-height:815px){nav{height:58px}main{padding-top:15px}main>p{margin-bottom:13px}.card{padding:17px 22px}hr{margin:16px 0}.source{padding:14px}h2{margin-bottom:12px}.actions{margin-top:12px;padding-top:14px}#model{max-width:288px}.note{margin-top:9px}}
+@media(max-width:930px){.grid{grid-template-columns:1fr}aside{max-width:500px;width:100%;margin:auto}.card{padding:20px}.source{gap:10px}main{max-width:730px}}
+@media(max-width:590px){.two{grid-template-columns:1fr}.folderArt,.sep,.local{display:none}.source,.card{padding:15px}.row,.actions{gap:7px;flex-wrap:wrap}button,.actions .primary{padding:10px;font-size:13px;white-space:nowrap}.actions .primary{flex-basis:100%}main{padding-top:20px}h1{font-size:25px}.source small{font-size:12px}}
+</style></head>
+<body>
+<header><nav><div class="brand"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#083933"/><path d="M7 29 14 10H34L29 16H19L14 29Z" fill="#66eaca"/><path d="M20 19H28L24 24H18Z" fill="#e1fc57"/></svg>浮尘</div><div class="sep">跟练工作台</div><div class="push"></div><div class="local"><i class="dot"></i>本机处理</div><button class="plain" id="help" data-i="help">使用指南</button></nav></header>
+<main><h1>制作跟练视频</h1><p>从训练视频中整理口播、匹配肌群示意，生成带动作卡和进度条的竖屏成片。</p>
+<div class="grid"><section class="card">
+<fieldset id="form"><h2><span class="num">01</span>选择素材<button class="plain push" id="paste">粘贴路径</button></h2>
+<div class="source" id="dropzone">
+<svg class="folderArt" viewBox="0 0 100 88"><path fill="#048976" d="M6 19Q6 12 13 12H36L45 21H82Q88 21 88 28V73H6Z"/><g transform="rotate(-8 50 44)"><rect x="18" y="12" width="64" height="53" rx="6" fill="white" stroke="#b5e3d5"/><rect x="23" y="17" width="54" height="42" rx="4" fill="#123939"/><path d="M46 27V46L61 36Z" fill="#dffb57"/></g><path d="M5 41Q4 36 11 36H89Q96 36 94 43L85 73Q84 78 78 78H16Q11 78 10 72Z" fill="#54d2b0"/><path d="M14 48H87L81 72H18Z" fill="#3ec39e"/><path d="M33 60H41L45 53L49 66L54 57L57 60H66" stroke="white" stroke-width="3" fill="none"/></svg>
+<div style="min-width:0"><h3 id="sourceName">拖入视频或文件夹，或从本机选择</h3><small id="sub">拖入时仅在本机缓存，请一并拖入同名字幕和配音</small>
+<div class="row"><button class="primary" data-pick="video" data-i="video">选择视频</button><button data-pick="folder" data-i="folder">选择文件夹</button></div></div></div>
+<span id="dropProgress" role="status" hidden></span>
+<p class="notice" id="sourceWarning" role="alert" hidden></p>
+<details id="found" hidden><summary>查看素材匹配</summary><div id="list"></div></details>
+<hr><h2><span class="num">02</span>制作设置</h2>
+<div class="two choices"><label><input type="radio" name="mode" checked><b data-i="spark">智能精剪</b><small>保留连续示范和重点讲解</small></label><label><input type="radio" name="mode" id="full"><b data-i="clock">完整跟练</b><small>按原时长保留全部训练内容</small></label></div>
+<div class="two fields"><label>片头标题<input id="title" maxlength="90" placeholder="健身跟练—{部位}"></label><label>背景音乐<select id="bgm"><option value="default">内置 · 起势（说话时自动降音量）</option><option value="new">选择本地音乐…</option></select></label></div>
+<details id="extra"><summary>更多设置 · 卡片样式、片头时长、保存位置</summary><div class="two fields"><label>动作卡样式<select id="style"><option value="paper">墨绿撕纸</option><option value="classic">经典深色</option></select></label><label>片头时长（秒）<input type="number" id="seconds" min=".1" max="60" step=".1" value="2.5"></label><label>预览第几个动作<input type="number" id="example" min="1" value="1"></label><label style="align-self:center"><input type="checkbox" id="cpu"> 使用 CPU 编码</label></div>
+<div class="row"><span id="dest" class="muted">默认保存到项目的「自动成片输出」</span><button data-pick="output">更改位置</button><button class="plain" id="reset">恢复默认</button></div>
+<div class="row"><button data-action="check">检查剪辑</button><button data-action="overview-only">仅生成总览</button></div></details>
+<div class="actions"><button data-action="preview" data-i="image"><span id="previewLabel">先看样图</span></button><button class="primary" data-action="render" data-i="play">生成成片</button></div></fieldset>
+<p id="message" role="alert" hidden></p>
+<div id="result" hidden><strong id="stage" aria-live="polite"></strong><progress hidden id="progress"></progress><div id="thumbs" class="row"></div><div class="row" id="links"><button id="play" class="primary">播放成片</button><button id="open">打开输出文件夹</button></div><details id="logs"><summary>制作详情</summary><pre id="log"></pre></details></div>
+</section>
+<aside><section class="library"><div class="row"><h3>3D 动作库</h3><span id="count" class="tag push">肌群示意</span></div>
+<div class="visual"><img alt="动作肌群示意" id="model"><button id="prev" aria-label="上一个动作" data-i="left"></button><button id="next" aria-label="下一个动作" data-i="right"></button></div>
+<footer><div class="row"><select id="moves" aria-label="选择示例动作"></select><span class="push lime" id="number"></span></div><div class="lime" id="focus"></div><input aria-label="拖动查看动作阶段" type="range" min="0" max="90" value="55" id="frame" class="track"></footer></section>
+<div class="note"><b>拖动滑块查看动作轨迹</b><p>这里可以浏览示意库。成片会根据素材自动匹配动作，颜色仅标示肌群位置。</p></div></aside></div></main>
+<dialog id="guide"><h2>第一次制作跟练视频</h2><p>① 选一条视频，或把同一节课放进一个文件夹，按 01、02 命名。程序会扫描子目录。视频有口播就可以直接用，也可同目录放同名录音、字幕或文稿。</p><p>② 保留标题里的「{部位}」就能自动填入训练部位。想按原节奏跟练，请选「完整跟练」。换背景音乐后，讲话时音乐仍会自动降低。</p><p>③ 点「先看样图」核对动作与肌群，或在更多设置里检查剪辑。确认后点「生成成片」，完成后打开文件夹。每次制作都会新建目录。</p><p>处理期间请保留启动窗口。所有素材仅在本机处理，页面关闭后空闲五分钟自动退出。若断开，请重新双击「01_开始制作」。</p><details><summary>模型署名</summary><small id="credit"></small></details><button class="primary" onclick="this.parentElement.close()">知道了</button></dialog>
+<dialog id="zoom"><button class="plain" onclick="this.parentElement.close()">关闭大图</button><img alt="成片样图"></dialog>
+<script>
+const $=id=>document.getElementById(id), icons={
+help:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20 M9 9a3 3 0 1 1 4 3q-1 .5-1 2M12 17v.1',
+video:'M2 6h13v12H2z M15 10l7-4v12l-7-4z',folder:'M2 5h7l3 3h10v12H2z M2 11h20',
+spark:'M10 4Q10 13 2 13Q10 13 10 22Q10 13 18 13Q10 13 10 4 M18 2v6M15 5h6',
+clock:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20 M12 6v6l4 2',
+play:'M6 3l14 9-14 9z',image:'M3 3h18v18H3z M3 17l6-6 5 5 3-3 4 4M15 8h1',left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7'}
+document.querySelectorAll('[data-i]').forEach(e=>e.insertAdjacentHTML('afterbegin','<svg class="ico" viewBox="0 0 24 24"><path d="'+icons[e.dataset.i]+'"/></svg>'))
+async function api(route,data={},blob=false){
+ const binary=data instanceof Blob
+ const r=await fetch('/'+route,{method:'POST',headers:{'X-Studio':'@TOKEN@','Content-Type':binary?'application/octet-stream':'application/json'},body:binary?data:JSON.stringify(data)})
+ if(!r.ok)throw Error((await r.json()).error||'请刷新页面后重试')
+ return blob?URL.createObjectURL(await r.blob()):r.json()
+}
+function message(t=''){$('message').hidden=!t;$('message').textContent=t}
+function fail(e){message(e.message==='Failed to fetch'?'连接已断开，请重新双击「01_开始制作」。':e.message)}
+const opts={src:'',music:'',output:''}
+let revision=0,task='',busy=false,picking=false,lib=[],imageURLs=[],request=0
+let dropTypes=[],skipFolders=[],cached=false,lastResult=null
+function disable(){$('form').disabled=busy||picking}
+function settings(){
+ return {...opts,full:$('full').checked,cpu:$('cpu').checked,classic:$('style').value==='classic',
+  title:$('title').value.trim(),seconds:$('seconds').value||2.5,example:$('example').value||1}
+}
+function refreshResult(){
+ const s=lastResult
+ if(!s)return
+ const current=settings()
+ const changed=s.status==='done'&&Object.keys(s.settings).some(k=>s.settings[k]!==current[k])
+ const preview=s.action==='preview'||s.action==='overview-only'
+ $('result').classList.toggle('stale',changed)
+ $('previewLabel').textContent=changed&&preview?'重新预览':'先看样图'
+ $('stage').textContent=!changed?s.stage:preview?'设置已变更，请重新预览':
+  s.action==='check'?'设置已变更，请重新检查剪辑':'设置已变更，下方为上次生成的成片'
+}
+$('form').addEventListener('input',refreshResult)
+$('form').addEventListener('change',refreshResult)
+function sourceError(err){
+ const reason=err.message==='Failed to fetch'?'连接已断开，请重新启动工作台。':err.message
+ $('sourceWarning').textContent=(opts.src?'更换失败，仍在使用「'+$('sourceName').textContent+'」。':'导入失败，尚未选择素材。')+reason
+ $('sourceWarning').hidden=false
+}
+function showSource(src,r,fromDrop){
+ const oldCache=cached&&opts.src
+ opts.src=src;cached=fromDrop
+ $('sourceName').textContent=cached&&r.name==='拖入素材'?r.items[0][0]+' 等 '+r.count+' 个视频':r.name
+ $('sub').textContent=r.count+' 个视频 · '+r.items.filter(x=>x[1]).length+' 份外部配音 · '+r.items.filter(x=>x[2]).length+' 份字幕或文稿'+(cached?' · 本机缓存':'')
+ $('found').hidden=false
+ $('list').textContent=[cached?'仅匹配此次拖入的文件':src,...r.items.map(x=>x.filter(Boolean).join('  /  '))].join('\n')
+ if(oldCache&&oldCache!==src)api('release',{src:oldCache}).catch(fail)
+}
+function replaceSource(src,r,fromDrop=false){
+ showSource(src,r,fromDrop)
+ $('sourceWarning').textContent='';$('sourceWarning').hidden=true
+ $('result').hidden=true
+ lastResult=null
+ $('previewLabel').textContent='先看样图'
+}
+async function inspect(src){
+ showSource(src,await api('inspect',{...opts,src}),cached)
+}
+async function pick(kind,value){
+ picking=true;disable();message()
+ try{
+  const p=value??(await api('pick',{kind})).path
+  if(!p)return
+  if(kind==='output'){opts.output=p;$('dest').textContent=p}
+  else if(kind==='music'){
+   const old=opts.music;opts.music=p
+   try{if(opts.src)await inspect(opts.src)}catch(e){opts.music=old;throw e}
+   if($('bgm').options.length>2)$('bgm').remove(2)
+   $('bgm').add(new Option(p.split(/[\\/]/).pop(),'custom'))
+   $('bgm').options[2].title=p
+  }else{replaceSource(p,await api('inspect',{...opts,src:p}))}
+ }catch(e){if(kind==='video'||kind==='folder')sourceError(e);else fail(e)}finally{
+  $('bgm').value=opts.music?'custom':'default'
+  picking=false;disable();refreshResult()
+ }
+}
+document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>pick(b.dataset.pick))
+$('paste').onclick=()=>{const s=prompt('粘贴视频或文件夹的完整路径',cached?'':opts.src);if(s)pick('video',s)}
+$('reset').onclick=()=>{opts.output='';$('dest').textContent='默认保存到项目的「自动成片输出」';refreshResult()}
+$('bgm').onchange=async e=>{
+ if(e.target.value==='new')return pick('music')
+ const old=opts.music
+ opts.music=e.target.value==='custom'?$('bgm').options[2].title:''
+ picking=true;disable()
+ try{if(opts.src)await inspect(opts.src)}catch(err){
+  opts.music=old;$('bgm').value=old?'custom':'default';fail(err)
+ }finally{picking=false;disable();refreshResult()}
+}
+async function collectDrop(entry,path,files){
+ if(entry.name.startsWith('.'))return
+ const name=path+entry.name
+ if(entry.isDirectory){
+  if(path&&skipFolders.includes(entry.name))return
+  const reader=entry.createReader(),children=[]
+  while(true){
+   const group=await new Promise((resolve,reject)=>reader.readEntries(resolve,reject))
+   if(!group.length)break
+   if(path&&group.some(child=>child.name==='.成片输出'))return
+   children.push(...group)
+  }
+  for(const child of children)await collectDrop(child,name+'/',files)
+ }else if(dropTypes.some(ext=>name.toLowerCase().endsWith(ext))){
+  const file=entry.isFile?await new Promise((resolve,reject)=>entry.file(resolve,reject)):entry
+  files.push({name,file})
+ }
+}
+const zone=$('dropzone')
+function draggingFiles(e){return Array.from(e.dataTransfer.types).includes('Files')}
+for(const type of ['dragover','drop'])document.addEventListener(type,e=>{
+ if(draggingFiles(e))e.preventDefault()
+})
+zone.addEventListener('dragover',e=>{
+ if(!draggingFiles(e))return
+ e.preventDefault()
+ const ready=!busy&&!picking&&dropTypes.length>0
+ e.dataTransfer.dropEffect=ready?'copy':'none'
+ zone.classList.toggle('over',ready)
+})
+zone.addEventListener('dragleave',e=>{
+ if(!zone.contains(e.relatedTarget))zone.classList.remove('over')
+})
+zone.addEventListener('drop',async e=>{
+ e.preventDefault();zone.classList.remove('over')
+ if(busy||picking||!dropTypes.length||!draggingFiles(e))return
+ picking=true;disable();message()
+ const progress=$('dropProgress')
+ progress.hidden=false;progress.textContent='正在读取拖入的文件…'
+ try{
+  // 浏览器只允许在 drop 回调的同步阶段取得文件或目录句柄。
+  const entries=Array.from(e.dataTransfer.items).filter(i=>i.kind==='file')
+   .map(i=>i.webkitGetAsEntry?.()||i.getAsFile())
+  const files=[]
+  for(const item of entries.length?entries:Array.from(e.dataTransfer.files)){
+   if(!item)throw Error('无法读取拖入的目录，请点「选择文件夹」。')
+   await collectDrop(item,'',files)
+  }
+  if(!files.length)throw Error('请拖入视频或包含视频的文件夹。')
+  progress.textContent='正在本机缓存 '+files.length+' 个文件，请稍候…'
+  const manifest={music:opts.music,files:files.map(({name,file})=>[name,file.size])}
+  const body=new Blob([JSON.stringify(manifest)+'\n',...files.map(x=>x.file)])
+  const result=await api('drop',body)
+  replaceSource(result.src,result,true)
+ }catch(err){sourceError(err)}finally{
+  progress.hidden=true;picking=false;disable()
+ }
+})
+$('help').onclick=()=>$('guide').showModal()
+async function frame(){
+ const index=$('moves').selectedIndex,n=++request
+ const [name,muscle,view]=lib[index]
+ $('number').textContent=String(index+1).padStart(2,'0')
+ $('focus').textContent=muscle+'  ·  '+view
+ try{
+ const url=await api('frame',{index:index+1,frame:$('frame').value},true)
+ if(n!==request){URL.revokeObjectURL(url);return}
+ URL.revokeObjectURL($('model').src);$('model').src=url
+ }catch(e){fail(e)}
+}
+$('moves').onchange=frame
+let debounce
+$('frame').oninput=()=>{if(lib.length&&!debounce)debounce=setTimeout(()=>{debounce=null;frame()},45)}
+function step(d){if(lib.length){$('moves').selectedIndex=($('moves').selectedIndex+d+lib.length)%lib.length;frame()}}
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1)
+async function show(s){
+ busy=s.status==='running';disable()
+ if(s.status==='idle')return
+ const key=s.job+s.status
+ if(task!==key||busy){lastResult=s;refreshResult()}
+ $('progress').hidden=!busy
+ if(task===key)return
+ task=key
+ $('result').hidden=false
+ $('links').hidden=!s.folder;$('play').hidden=!s.movie
+ $('logs').open=!busy&&(s.status==='error'||s.action==='check')
+ $('log').textContent=s.log.join('\n')
+ $('thumbs').replaceChildren()
+ imageURLs.forEach(url=>URL.revokeObjectURL(url));imageURLs=[]
+ if(!busy)for(const name of s.images){
+  const url=await api('image',{name,job:s.job},true)
+  if(key!==task){URL.revokeObjectURL(url);break}
+  imageURLs.push(url)
+  const b=document.createElement('button'), im=new Image()
+  im.src=url;im.alt=name;b.append(im)
+  b.onclick=()=>{$('zoom').querySelector('img').src=url;$('zoom').showModal()}
+  $('thumbs').append(b)
+ }
+}
+async function start(action){
+ message()
+ if(!opts.src){message('请先选择视频或文件夹，再开始制作。');$('sourceName').scrollIntoView({block:'center'});return}
+ if(!$('seconds').checkValidity()||!$('example').checkValidity()){$('extra').open=true;message('请检查片头秒数和动作序号。');return}
+ revision++;busy=true;disable()
+ try{
+ await show(await api('start',{...settings(),action}))
+ $('result').scrollIntoView({behavior:'smooth',block:'nearest'})
+ }catch(e){busy=false;disable();fail(e)}
+}
+document.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>start(b.dataset.action))
+for(const id of ['play','open'])$(id).onclick=()=>api('open',{movie:id==='play'}).catch(fail)
+async function poll(){
+ try{const seq=revision,s=await api('state');if(seq!==revision)return;await show(s);if(busy)$('log').textContent=s.log.join('\n')}
+ catch(e){fail(e)}
+ setTimeout(poll,busy?850:3000)
+}
+api('init').then(r=>{
+ lib=r.library;dropTypes=r.dropTypes;skipFolders=r.skipFolders;$('credit').textContent=r.credit;$('title').value=r.title
+ $('count').textContent=lib.length+' 个动作'
+ lib.forEach(([name])=>$('moves').add(new Option(name)))
+ $('moves').selectedIndex=32;frame();poll()
+}).catch(fail)
+</script></body></html>

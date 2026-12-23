@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>全身动作库 · 肌群图鉴</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#e8edf8;background:#101117;font:15px/1.6 "Microsoft Yahei",sans-serif;--accent:#e3ff4a;--mid:#9aa6be;--line:#343b52}button,input{color:inherit;font:inherit}button{cursor:pointer;background:none;border:0}button:focus-visible,input:focus-visible{outline:2px solid var(--accent)}main{max-width:1260px;margin:auto;padding:28px 4vw 20px}header,nav,.inline,.controls{display:flex;align-items:center;gap:10px}header{justify-content:space-between}h1,h2,p{margin:0}h1{font-size:30px;letter-spacing:2px}h1:before{content:'';display:inline-block;width:26px;height:24px;transform:skew(-21deg);background:repeating-linear-gradient(90deg,var(--accent) 0px 6px,transparent 6px 10px);margin-right:16px}input[type=search]{border:1px solid #444b65;background:#191c28;border-radius:8px;width:min(340px,100%);height:44px;padding:0 16px}input::placeholder{color:#a9b3c9}nav{padding:22px 0 18px;flex-wrap:wrap;gap:8px}nav button{border-radius:6px;color:#bdc6db;background:#222637;padding:7px 15px;font-weight:bold}nav button.active{background:#3d4fec;color:white}nav small{margin-left:9px;font-weight:400}nav button:hover,#items button:hover{background:#2e3758}section{display:grid;grid-template-columns:1.6fr 1fr;align-items:start;gap:28px}
+#items{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start;padding-bottom:10px}#items button{text-align:left;position:relative;border:1px solid var(--line);border-radius:10px;padding:0;display:flex;align-items:center;overflow:hidden;background:#191c28;min-height:94px;gap:12px}#items button.active{border-color:var(--accent);background:#242c46}#items button.active b{color:var(--accent)}#items img{width:80px;align-self:stretch;object-fit:cover}#items span{padding:6px 3px 6px 0}#items small,#items b{display:block}#items b{font-size:16px;margin-bottom:3px}small,footer,#count,#pos,#other{color:var(--mid)}#count{margin-bottom:12px;font-size:13px}
+aside{position:sticky;top:14px;border:1px solid #3d496b;background:#1a1e2b;border-radius:14px;overflow:hidden}article{padding:18px 24px}h2{font-size:clamp(19px,2vw,26px);line-height:1.3}#assist{color:#62dcff}#details{font-size:14px;color:#c5d0e7;white-space:pre-line}#details:not(:empty){margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}#muscle{color:var(--accent);font-size:19px}#picture{width:100%;max-width:min(100%,38vh);aspect-ratio:304/356;background-size:800% 400%;margin:auto;background-repeat:no-repeat}.stage{background:#101117}#label{color:var(--mid);letter-spacing:2px;font:600 12px/2 monospace}.inline{justify-content:space-between}.controls{padding:14px 22px 0}#play,#copy{padding:5px 12px;color:var(--accent);font-size:13px;border:1px solid #566044;white-space:nowrap;border-radius:6px}#scrub{accent-color:var(--accent);min-width:0;flex:1}#pos{font:12px monospace}#other{font-size:13px;padding:14px 22px 18px}footer{border-top:1px solid var(--line);padding-top:14px;margin-top:22px;font-size:12px;overflow-wrap:anywhere}details{margin:8px 0}summary{cursor:pointer}
+@media(max-width:1040px){#items{grid-template-columns:1fr}section{grid-template-columns:1fr 1fr}}@media(max-width:690px){main{padding-top:14px}header{align-items:start;flex-direction:column}h1{font-size:23px}nav{padding:12px 0;gap:5px}nav button{font-size:13px;padding:5px 9px}nav small{margin-left:4px}section{display:flex;flex-direction:column-reverse;gap:12px}aside,section>div{width:100%}aside{position:static}#picture{max-width:235px}article{padding:12px 18px}#items{grid-template-columns:1fr 1fr;gap:6px}#items button{gap:5px;min-height:74px}#items img{width:45px}#items b{font-size:13px}#items small{font-size:11px}}
+</style>
+<main>
+<header><h1>全身动作库</h1><input id="q" type="search" aria-label="搜索动作、别名、部位、肌群或机位" placeholder="搜索动作、别名、部位、肌群或机位"></header>
+<nav id="tabs"></nav>
+<section>
+<div><div id="count" aria-live="polite"></div><div id="items"></div></div>
+<aside id="panel">
+<article><div id="label"></div><div class="inline"><h2 id="title"></h2><button id="copy">复制名称</button></div><b id="muscle"></b><p id="assist"></p><p id="details"></p></article>
+<div class="stage"><div id="picture" role="img"></div></div>
+<div class="controls"><button id="play">暂停</button><input id="scrub" type="range" min="0" max="30" value="0" aria-label="预览动作阶段"><span id="pos"></span></div>
+<div id="other"></div>
+</aside>
+</section>
+<footer>搜索“正面”“正侧面”或“正后方”可筛选机位。点击动作后，拖动滑块检查不同阶段。复制完整名称用于视频文件名或分段字幕。黄绿色标示训练重点，青蓝色标示主要协同。身体另一面或暂时被遮住的肌群保留名称。补充协同和稳定肌群仅列文字。深层透视会显示被表层遮住的肌肉。颜色不代表实测发力强度。<details><summary>模型与许可</summary><div style="white-space:pre-wrap;overflow-wrap:anywhere">__CREDIT__</div></details></footer>
+</main>
+<script>
+const data=__JSON__;
+const $=id=>document.getElementById(id), labels=['全部','外部导入','胸','背','肩','手臂','臀腿','核心'];
+let area=location.hash==='#imported'?'外部导入':'全部',current=null,frame=0,dir=1,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const normalize=s=>s.normalize('NFKC').toLowerCase().replace(/[\s_-]/g,'');
+const pad=n=>String(n).padStart(2,'0');
+const update=()=>{
+ $('scrub').value=frame;
+ $('picture').style.backgroundPosition=(frame%8)*100/7+'% '+Math.floor(frame/8)*100/3+'%';
+ $('pos').textContent=pad(frame*3+1)+' / 91';
+ $('play').textContent=playing?'暂停':'播放';
+};
+function select(a){
+ current=a;frame=0;dir=1;
+ $('label').textContent='NO. '+pad(a.n)+'　/　'+a.g+'　/　'+a.region+(a.view?'　/　'+a.view:'');
+ $('title').textContent=a.t;
+ $('muscle').textContent='重点　'+a.m;
+ $('assist').textContent=a.s?'协同　'+a.s:'';
+ $('details').textContent=[a.extra&&'补充协同　'+a.extra,a.stabilizers&&'稳定　'+a.stabilizers].filter(Boolean).join('\n');
+ if(a.source)$('label').textContent+='　/　'+a.source.split('@')[0];
+ if(a.deep)$('label').textContent+='　/　深层透视';
+ if(a.side!=='双')$('label').textContent+=(a.n===96?'　/　支撑侧':'　/　工作侧');
+ $('other').textContent=a.names.length?'别名　'+a.names.join('、'):'可直接使用完整动作名';
+ $('picture').style.backgroundImage='url(data:image/webp;base64,'+a.img+')';
+ $('picture').setAttribute('aria-label',a.t+' · '+a.region+' · '+a.m+(a.s?' · 协同 '+a.s:''));
+ for(const b of $('items').children){b.classList.toggle('active',b.value==a.n);b.setAttribute('aria-pressed',b.value==a.n)}
+ update();
+}
+function matchesGroup(a,name){return name==='全部'||a.g===name||(name==='外部导入'&&!!a.source)}
+function list(){
+ const q=normalize($('q').value);
+ const filtered=data.filter(a=>matchesGroup(a,area)&&[a.source,a.t,a.m,a.s,a.extra,a.stabilizers,a.g,a.region,a.view,
+   a.parts.some(g=>['菱形肌','斜方肌中束','斜方肌下束'].includes(g))?'中上背 中背':'',
+   pad(a.n),...a.parts,...a.names].some(s=>normalize(s).includes(q)));
+ $('count').textContent=filtered.length?'共 '+filtered.length+' 个动作':'没有找到匹配的动作，请更换关键词或切换到全部';
+ $('panel').hidden=!filtered.length;
+ $('items').replaceChildren();
+ for(const a of filtered){
+   const b=document.createElement('button');b.value=a.n;
+   b.innerHTML='<img alt="" src="data:image/jpeg;base64,'+a.thumb+'"><span><small>'+pad(a.n)+'　'+a.region+'</small><b></b><small></small></span>';
+   b.querySelector('b').textContent=a.t;b.querySelector('small:last-child').textContent=a.m;
+   b.onclick=()=>{select(a);if(innerWidth<=690)$('panel').scrollIntoView({block:'start'})};
+   $('items').append(b);
+ }
+ if(filtered.length)select(filtered.includes(current)?current:filtered[0]);
+ for(const b of $('tabs').children){b.classList.toggle('active',b.value==area);b.setAttribute('aria-pressed',b.value==area)}
+}
+for(const name of labels){
+ const b=document.createElement('button');b.value=name;
+ b.innerHTML=name+'<small>'+data.filter(a=>matchesGroup(a,name)).length+'</small>';
+ b.onclick=()=>{area=name;list()};$('tabs').append(b);
+}
+$('q').oninput=list;
+$('play').onclick=()=>{playing=!playing;update()};
+$('scrub').oninput=e=>{playing=false;frame=+e.target.value;update()};
+$('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(current.t);$('copy').textContent='已复制'}
+ catch{const r=document.createRange();r.selectNodeContents($('title'));getSelection().removeAllRanges();getSelection().addRange(r);$('copy').textContent='请手动复制'}
+ setTimeout(()=>$('copy').textContent='复制名称',1500)
+};
+list();
+setInterval(()=>{if(!playing||document.hidden||$('panel').hidden)return;if(frame==30)dir=-1;if(frame==0)dir=1;frame+=dir;update()},55);
+</script></html>
